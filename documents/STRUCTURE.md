@@ -1,6 +1,6 @@
-# Структура @moontalk/json-schema-types
+# Структура @cutticat/json-schema-types
 
-> Организация файлов и директорий библиотеки типов JSON Schema MoonTalk
+> Организация файлов и директорий библиотеки типов JSON Schema CuttiCat
 
 ## Содержание
 
@@ -10,7 +10,7 @@
 
 ## Обзор
 
-`@moontalk/json-schema-types` — standalone-библиотека TypeScript-типов для JSON Schema. Собирается в ESM-модуль через tsdown. Исходники в `lib/`, артефакты — в `dist/`.
+`@cutticat/json-schema-types` — standalone-библиотека TypeScript-типов для JSON Schema. Собирается в ESM-модуль через tsdown. Исходники в `lib/`, артефакты — в `dist/`.
 
 ## Корневая директория
 

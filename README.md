@@ -1,4 +1,4 @@
-# @moontalk/json-schema-types
+# @cutticat/json-schema-types
 
 Библиотека TypeScript-типов для всех версий спецификации JSON Schema (Draft 3, 4, 6, 7, 2019-09, 2020-12).
 
@@ -18,7 +18,7 @@
 ## Установка
 
 ```bash
-pnpm i @moontalk/json-schema-types
+pnpm i @cutticat/json-schema-types
 ```
 
 ## Быстрый старт
@@ -30,7 +30,7 @@ import type {
   AnyJsonSchema,
   JsonSchemaByDraft,
   JsonSchemaDraftVersion,
-} from "@moontalk/json-schema-types"
+} from "@cutticat/json-schema-types"
 
 // Типизация схемы конкретного драфта
 const schema07: JsonSchemaDraft07 = {

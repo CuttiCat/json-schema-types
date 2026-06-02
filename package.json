@@ -1,11 +1,11 @@
 {
-  "name": "@moontalk/json-schema-types",
+  "name": "@cutticat/json-schema-types",
   "publishConfig": {
-    "registry": "https://registry.gitflic.ru/company/moontalk/package/-/npm/",
+    "registry": "https://registry.gitflic.ru/company/cutticat/package/-/npm/",
     "access": "restricted"
   },
   "version": "1.0.0",
-  "description": "MoonTalk TypeScript-types for JSON Schema",
+  "description": "CuttiCat TypeScript-types for JSON Schema",
   "type": "module",
   "packageManager": "pnpm@10.17.0",
   "engines": {

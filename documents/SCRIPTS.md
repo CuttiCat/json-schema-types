@@ -1,4 +1,4 @@
-# Скрипты @moontalk/json-schema-types
+# Скрипты @cutticat/json-schema-types
 
 > Документация по скриптам [`package.json`](../package.json) библиотеки типов JSON Schema
 
