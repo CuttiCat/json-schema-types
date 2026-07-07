@@ -5,7 +5,7 @@ import type { JsonSchemaDraft07 } from "./draft-07.js"
 import type { JsonSchemaDraft201909 } from "./draft-2019-09.js"
 import type { JsonSchemaDraft202012 } from "./draft-2020-12.js"
 
-/** Идентификаторы поддерживаемых драфтов JSON Schema. */
+/** Identifiers of supported JSON Schema drafts. */
 export type JsonSchemaDraftVersion =
   | "draft-03"
   | "draft-04"
@@ -14,7 +14,7 @@ export type JsonSchemaDraftVersion =
   | "draft-2019-09"
   | "draft-2020-12"
 
-/** Сопоставление идентификатора драфта с типом схемы. */
+/** Maps a draft identifier to its schema type. */
 export type JsonSchemaByDraft = {
   /** JSON Schema Draft 3. */
   "draft-03": JsonSchemaDraft03
@@ -30,7 +30,7 @@ export type JsonSchemaByDraft = {
   "draft-2020-12": JsonSchemaDraft202012
 }
 
-/** Объединение всех типов схем, поддерживаемых пакетом. */
+/** Union of all schema types supported by the package. */
 export type AnyJsonSchema =
   | JsonSchemaDraft03
   | JsonSchemaDraft04

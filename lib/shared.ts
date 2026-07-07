@@ -1,18 +1,18 @@
-/** Примитивные JSON-значения по RFC 8259. */
+/** Primitive JSON values per RFC 8259. */
 export type JsonPrimitive = string | number | boolean | null
 
-/** Любое валидное JSON-значение: примитив, объект или массив. */
+/** Any valid JSON value: primitive, object, or array. */
 export type JsonValue = JsonPrimitive | JsonObject | JsonArray
 
-/** JSON-объект со строковыми ключами и JSON-совместимыми значениями. */
+/** JSON object with string keys and JSON-compatible values. */
 export type JsonObject = {
   [key: string]: JsonValue
 }
 
-/** JSON-массив JSON-совместимых значений. */
+/** JSON array of JSON-compatible values. */
 export type JsonArray = JsonValue[]
 
-/** Атомарные значения `type` в современных драфтах JSON Schema. */
+/** Atomic `type` values in modern JSON Schema drafts. */
 export type JsonSchemaPrimitiveType =
   | "null"
   | "boolean"
@@ -22,171 +22,171 @@ export type JsonSchemaPrimitiveType =
   | "string"
   | "integer"
 
-/** Значение keyword `type` (одиночный тип или массив примитивов). */
+/** `type` keyword value (single type or array of primitives). */
 export type JsonSchemaType = JsonSchemaPrimitiveType | readonly JsonSchemaPrimitiveType[]
 
-/** Общие метаданные и аннотации, общие для всех драфтов. */
+/** Common metadata and annotations shared across all drafts. */
 export type JsonSchemaCommonKeywords = {
-  /** URI схемы для идентификации версии JSON Schema. */
+  /** Schema URI identifying the JSON Schema version. */
   $schema?: string
-  /** Уникальный URI идентификатор схемы. */
+  /** Unique URI schema identifier. */
   $id?: string
-  /** Идентификатор схемы (legacy, Draft 3–4). */
+  /** Schema identifier (legacy, Draft 3–4). */
   id?: string
-  /** URI ссылка на другую схему. */
+  /** URI reference to another schema. */
   $ref?: string
-  /** Именованный якорь для ссылок внутри документа. */
+  /** Named anchor for references within the document. */
   $anchor?: string
-  /** Комментарий для разработчиков (игнорируется валидаторами). */
+  /** Developer comment (ignored by validators). */
   $comment?: string
-  /** Краткое название схемы. */
+  /** Short schema title. */
   title?: string
-  /** Описание назначения данных. */
+  /** Description of the data purpose. */
   description?: string
-  /** Значение по умолчанию для аннотаций. */
+  /** Default value for annotations. */
   default?: JsonValue
-  /** Примеры валидных значений. */
+  /** Examples of valid values. */
   examples?: readonly JsonValue[]
-  /** Только для чтения (не изменяется клиентом). */
+  /** Read-only (not modified by the client). */
   readOnly?: boolean
-  /** Только для записи (не возвращается API). */
+  /** Write-only (not returned by the API). */
   writeOnly?: boolean
-  /** Помечено как устаревшее. */
+  /** Marked as deprecated. */
   deprecated?: boolean
-  /** Тип или типы допустимых значений. */
+  /** Type or types of allowed values. */
   type?: JsonSchemaType
-  /** Перечисление допустимых значений. */
+  /** Enumeration of allowed values. */
   enum?: readonly JsonValue[]
-  /** Единственное допустимое значение. */
+  /** Single allowed value. */
   const?: JsonValue
-  /** Имя формата для семантической валидации. */
+  /** Format name for semantic validation. */
   format?: string
-  /** Кодировка строкового содержимого (например, base64). */
+  /** String content encoding (e.g. base64). */
   contentEncoding?: string
-  /** MIME-тип строкового содержимого. */
+  /** String content MIME type. */
   contentMediaType?: string
-  /** Схема для валидации декодированного содержимого. */
+  /** Schema for validating decoded content. */
   contentSchema?: JsonSchemaLike
 }
 
-/** Keyword-ы валидации чисел. */
+/** Number validation keywords. */
 export type JsonSchemaNumericKeywords = {
-  /** Число должно делиться на это значение без остатка. */
+  /** Number must be divisible by this value with no remainder. */
   multipleOf?: number
-  /** Минимальное значение (включительно). */
+  /** Minimum value (inclusive). */
   minimum?: number
-  /** Максимальное значение (включительно). */
+  /** Maximum value (inclusive). */
   maximum?: number
-  /** Исключающий минимум: число (Draft 6+) или флаг (Draft 4). */
+  /** Exclusive minimum: number (Draft 6+) or flag (Draft 4). */
   exclusiveMinimum?: number | boolean
-  /** Исключающий максимум: число (Draft 6+) или флаг (Draft 4). */
+  /** Exclusive maximum: number (Draft 6+) or flag (Draft 4). */
   exclusiveMaximum?: number | boolean
 }
 
-/** Keyword-ы валидации строк. */
+/** String validation keywords. */
 export type JsonSchemaStringKeywords = {
-  /** Минимальная длина строки. */
+  /** Minimum string length. */
   minLength?: number
-  /** Максимальная длина строки. */
+  /** Maximum string length. */
   maxLength?: number
-  /** Регулярное выражение, которому должна соответствовать строка. */
+  /** Regular expression the string must match. */
   pattern?: string
 }
 
-/** Keyword-ы валидации массивов. */
+/** Array validation keywords. */
 export type JsonSchemaArrayKeywords = {
-  /** Минимальное количество элементов. */
+  /** Minimum number of items. */
   minItems?: number
-  /** Максимальное количество элементов. */
+  /** Maximum number of items. */
   maxItems?: number
-  /** Все элементы должны быть уникальны. */
+  /** All items must be unique. */
   uniqueItems?: boolean
-  /** Схема для элементов или массив схем (tuple). */
+  /** Schema for items or array of schemas (tuple). */
   items?: JsonSchemaLike | readonly JsonSchemaLike[]
-  /** Схема для элементов после tuple (или false — запретить). */
+  /** Schema for items after the tuple (or false to disallow). */
   additionalItems?: JsonSchemaLike | boolean
-  /** Схемы для элементов по позициям (tuple, Draft 2020-12). */
+  /** Schemas for items by position (tuple, Draft 2020-12). */
   prefixItems?: readonly JsonSchemaLike[]
-  /** Массив должен содержать хотя бы один элемент, удовлетворяющий схеме. */
+  /** Array must contain at least one item matching the schema. */
   contains?: JsonSchemaLike
-  /** Минимальное количество совпадений для contains. */
+  /** Minimum number of matches for contains. */
   minContains?: number
-  /** Максимальное количество совпадений для contains. */
+  /** Maximum number of matches for contains. */
   maxContains?: number
-  /** Схема для элементов, не охваченных items/prefixItems (Draft 2019-09+). */
+  /** Schema for items not covered by items/prefixItems (Draft 2019-09+). */
   unevaluatedItems?: JsonSchemaLike | boolean
 }
 
-/** Keyword-ы валидации объектов. */
+/** Object validation keywords. */
 export type JsonSchemaObjectKeywords = {
-  /** Схемы для именованных свойств. */
+  /** Schemas for named properties. */
   properties?: Record<string, JsonSchemaLike>
-  /** Схемы для свойств по regex-паттерну имён. */
+  /** Schemas for properties matching a regex pattern on names. */
   patternProperties?: Record<string, JsonSchemaLike>
-  /** Схема для свойств, не указанных в properties (или false — запретить). */
+  /** Schema for properties not listed in properties (or false to disallow). */
   additionalProperties?: JsonSchemaLike | boolean
-  /** Схема для свойств, не оценённых другими keyword-ами (Draft 2019-09+). */
+  /** Schema for properties not evaluated by other keywords (Draft 2019-09+). */
   unevaluatedProperties?: JsonSchemaLike | boolean
-  /** Схема для валидации имён свойств. */
+  /** Schema for validating property names. */
   propertyNames?: JsonSchemaLike
-  /** Список обязательных свойств. */
+  /** List of required properties. */
   required?: readonly string[]
-  /** Минимальное количество свойств. */
+  /** Minimum number of properties. */
   minProperties?: number
-  /** Максимальное количество свойств. */
+  /** Maximum number of properties. */
   maxProperties?: number
 }
 
-/** Keyword-ы композиции и условного применения схем. */
+/** Schema composition and conditional application keywords. */
 export type JsonSchemaCompositionKeywords = {
-  /** Все под-схемы должны выполняться. */
+  /** All subschemas must be satisfied. */
   allOf?: readonly JsonSchemaLike[]
-  /** Хотя бы одна под-схема должна выполняться. */
+  /** At least one subschema must be satisfied. */
   anyOf?: readonly JsonSchemaLike[]
-  /** Ровно одна под-схема должна выполняться. */
+  /** Exactly one subschema must be satisfied. */
   oneOf?: readonly JsonSchemaLike[]
-  /** Под-схема не должна выполняться. */
+  /** Subschema must not be satisfied. */
   not?: JsonSchemaLike
-  /** Условие для if/then/else. */
+  /** Condition for if/then/else. */
   if?: JsonSchemaLike
-  /** Схема, если if выполняется. */
+  /** Schema when if is satisfied. */
   then?: JsonSchemaLike
-  /** Схема, если if не выполняется. */
+  /** Schema when if is not satisfied. */
   else?: JsonSchemaLike
 }
 
-/** Keyword-ы зависимостей (legacy и современные). */
+/** Dependency keywords (legacy and modern). */
 export type JsonSchemaConditionalKeywords = {
-  /** Зависимости: схема или список свойств (legacy). */
+  /** Dependencies: schema or list of properties (legacy). */
   dependencies?: Record<string, JsonSchemaLike | readonly string[] | string>
-  /** Свойства, обязательные при наличии указанного свойства. */
+  /** Properties required when the specified property is present. */
   dependentRequired?: Record<string, readonly string[]>
-  /** Схемы, применяемые при наличии указанного свойства. */
+  /** Schemas applied when the specified property is present. */
   dependentSchemas?: Record<string, JsonSchemaLike>
 }
 
-/** Keyword-ы определений и ссылок в разных поколениях драфтов. */
+/** Definition and reference keywords across draft generations. */
 export type JsonSchemaDefinitionKeywords = {
-  /** Определения переиспользуемых схем (Draft 4–7). */
+  /** Reusable schema definitions (Draft 4–7). */
   definitions?: Record<string, JsonSchemaLike>
-  /** Определения переиспользуемых схем (Draft 2019-09+). */
+  /** Reusable schema definitions (Draft 2019-09+). */
   $defs?: Record<string, JsonSchemaLike>
-  /** Флаг рекурсивного якоря (Draft 2019-09). */
+  /** Recursive anchor flag (Draft 2019-09). */
   $recursiveAnchor?: boolean
-  /** Ссылка на рекурсивное определение (Draft 2019-09). */
+  /** Reference to a recursive definition (Draft 2019-09). */
   $recursiveRef?: string
-  /** Именованный якорь для динамических ссылок (Draft 2020-12). */
+  /** Named anchor for dynamic references (Draft 2020-12). */
   $dynamicAnchor?: string
-  /** Динамическая ссылка на схему (Draft 2020-12). */
+  /** Dynamic reference to a schema (Draft 2020-12). */
   $dynamicRef?: string
-  /** Словарь поддерживаемых vocabularies. */
+  /** Dictionary of supported vocabularies. */
   $vocabulary?: Record<string, boolean>
 }
 
-/** JSON Schema в виде boolean или объекта схемы. */
+/** JSON Schema as a boolean or schema object. */
 export type JsonSchemaLike = boolean | JsonSchemaDictionary
 
-/** Открытое словарное представление объекта JSON Schema. */
+/** Open dictionary representation of a JSON Schema object. */
 export type JsonSchemaDictionary = JsonSchemaCommonKeywords &
   JsonSchemaNumericKeywords &
   JsonSchemaStringKeywords &

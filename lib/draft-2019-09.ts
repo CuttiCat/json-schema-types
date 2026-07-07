@@ -1,124 +1,124 @@
 import type { JsonSchemaType, JsonValue } from "./shared.js"
 
-/** Форма объекта схемы JSON Schema Draft 2019-09. */
+/** Object shape of a JSON Schema Draft 2019-09 schema. */
 export type JsonSchemaDraft201909Object = {
-  /** URI схемы Draft 2019-09. */
+  /** Draft 2019-09 schema URI. */
   $schema?: "https://json-schema.org/draft/2019-09/schema"
-  /** Уникальный URI идентификатор схемы. */
+  /** Unique URI schema identifier. */
   $id?: string
-  /** URI ссылка на другую схему. */
+  /** URI reference to another schema. */
   $ref?: string
-  /** Именованный якорь для ссылок. */
+  /** Named anchor for references. */
   $anchor?: string
-  /** Ссылка на рекурсивное определение. */
+  /** Reference to a recursive definition. */
   $recursiveRef?: string
-  /** Флаг рекурсивного якоря. */
+  /** Recursive anchor flag. */
   $recursiveAnchor?: boolean
-  /** Словарь поддерживаемых vocabularies. */
+  /** Dictionary of supported vocabularies. */
   $vocabulary?: Record<string, boolean>
-  /** Комментарий для разработчиков. */
+  /** Developer comment. */
   $comment?: string
-  /** Краткое название. */
+  /** Short title. */
   title?: string
-  /** Описание. */
+  /** Description. */
   description?: string
-  /** Значение по умолчанию. */
+  /** Default value. */
   default?: JsonValue
-  /** Примеры валидных значений. */
+  /** Examples of valid values. */
   examples?: readonly JsonValue[]
-  /** Помечено как устаревшее. */
+  /** Marked as deprecated. */
   deprecated?: boolean
-  /** Только для чтения. */
+  /** Read-only. */
   readOnly?: boolean
-  /** Только для записи. */
+  /** Write-only. */
   writeOnly?: boolean
-  /** Тип или типы допустимых значений. */
+  /** Type or types of allowed values. */
   type?: JsonSchemaType
-  /** Перечисление допустимых значений. */
+  /** Enumeration of allowed values. */
   enum?: readonly JsonValue[]
-  /** Единственное допустимое значение. */
+  /** Single allowed value. */
   const?: JsonValue
-  /** Число должно делиться на это значение. */
+  /** Number must be divisible by this value. */
   multipleOf?: number
-  /** Максимальное числовое значение. */
+  /** Maximum numeric value. */
   maximum?: number
-  /** Исключающий максимум. */
+  /** Exclusive maximum. */
   exclusiveMaximum?: number
-  /** Минимальное числовое значение. */
+  /** Minimum numeric value. */
   minimum?: number
-  /** Исключающий минимум. */
+  /** Exclusive minimum. */
   exclusiveMinimum?: number
-  /** Максимальная длина строки. */
+  /** Maximum string length. */
   maxLength?: number
-  /** Минимальная длина строки. */
+  /** Minimum string length. */
   minLength?: number
-  /** Regex для строки. */
+  /** Regex pattern for the string. */
   pattern?: string
-  /** Схема для дополнительных элементов или false. */
+  /** Schema for additional items, or false. */
   additionalItems?: JsonSchemaDraft201909 | boolean
-  /** Схема для элементов или массив схем. */
+  /** Schema for items, or an array of schemas. */
   items?: JsonSchemaDraft201909 | readonly JsonSchemaDraft201909[]
-  /** Максимальное количество элементов. */
+  /** Maximum number of items. */
   maxItems?: number
-  /** Минимальное количество элементов. */
+  /** Minimum number of items. */
   minItems?: number
-  /** Все элементы должны быть уникальны. */
+  /** All items must be unique. */
   uniqueItems?: boolean
-  /** Массив должен содержать элемент, удовлетворяющий схеме. */
+  /** Array must contain an item satisfying the schema. */
   contains?: JsonSchemaDraft201909
-  /** Минимальное количество совпадений для contains. */
+  /** Minimum number of matches for contains. */
   minContains?: number
-  /** Максимальное количество совпадений для contains. */
+  /** Maximum number of matches for contains. */
   maxContains?: number
-  /** Максимальное количество свойств. */
+  /** Maximum number of properties. */
   maxProperties?: number
-  /** Минимальное количество свойств. */
+  /** Minimum number of properties. */
   minProperties?: number
-  /** Список обязательных свойств. */
+  /** List of required properties. */
   required?: readonly string[]
-  /** Схема для дополнительных свойств или false. */
+  /** Schema for additional properties, or false. */
   additionalProperties?: JsonSchemaDraft201909 | boolean
-  /** Схема для неоценённых элементов. */
+  /** Schema for unevaluated items. */
   unevaluatedItems?: JsonSchemaDraft201909 | boolean
-  /** Схема для неоценённых свойств. */
+  /** Schema for unevaluated properties. */
   unevaluatedProperties?: JsonSchemaDraft201909 | boolean
-  /** Определения (legacy). */
+  /** Definitions (legacy). */
   definitions?: Record<string, JsonSchemaDraft201909>
-  /** Определения переиспользуемых схем. */
+  /** Reusable schema definitions. */
   $defs?: Record<string, JsonSchemaDraft201909>
-  /** Схемы для именованных свойств. */
+  /** Schemas for named properties. */
   properties?: Record<string, JsonSchemaDraft201909>
-  /** Схемы для свойств по regex-паттерну. */
+  /** Schemas for properties matching a regex pattern. */
   patternProperties?: Record<string, JsonSchemaDraft201909>
-  /** Зависимости (legacy). */
+  /** Dependencies (legacy). */
   dependencies?: Record<string, JsonSchemaDraft201909 | readonly string[]>
-  /** Свойства, обязательные при наличии указанного. */
+  /** Properties required when the specified property is present. */
   dependentRequired?: Record<string, readonly string[]>
-  /** Схемы при наличии указанного свойства. */
+  /** Schemas applied when the specified property is present. */
   dependentSchemas?: Record<string, JsonSchemaDraft201909>
-  /** Схема для валидации имён свойств. */
+  /** Schema for validating property names. */
   propertyNames?: JsonSchemaDraft201909
-  /** Все под-схемы должны выполняться. */
+  /** All subschemas must be satisfied. */
   allOf?: readonly JsonSchemaDraft201909[]
-  /** Хотя бы одна под-схема должна выполняться. */
+  /** At least one subschema must be satisfied. */
   anyOf?: readonly JsonSchemaDraft201909[]
-  /** Ровно одна под-схема должна выполняться. */
+  /** Exactly one subschema must be satisfied. */
   oneOf?: readonly JsonSchemaDraft201909[]
-  /** Под-схема не должна выполняться. */
+  /** Subschema must not be satisfied. */
   not?: JsonSchemaDraft201909
-  /** Условие для if/then/else. */
+  /** Condition for if/then/else. */
   if?: JsonSchemaDraft201909
-  /** Схема, если if выполняется. */
+  /** Schema when if is satisfied. */
   then?: JsonSchemaDraft201909
-  /** Схема, если if не выполняется. */
+  /** Schema when if is not satisfied. */
   else?: JsonSchemaDraft201909
-  /** Имя формата. */
+  /** Format name. */
   format?: string
-  /** MIME-тип строкового содержимого. */
+  /** String content MIME type. */
   contentMediaType?: string
-  /** Кодировка строкового содержимого. */
+  /** String content encoding. */
   contentEncoding?: string
-  /** Схема для декодированного содержимого. */
+  /** Schema for decoded content. */
   contentSchema?: JsonSchemaDraft201909
   [keyword: string]:
     | JsonValue
@@ -132,8 +132,8 @@ export type JsonSchemaDraft201909Object = {
     | undefined
 }
 
-/** Схема JSON Schema Draft 2019-09 (boolean или объект). */
+/** JSON Schema Draft 2019-09 schema (boolean or object). */
 export type JsonSchemaDraft201909 = boolean | JsonSchemaDraft201909Object
 
-/** Псевдоним для схемы Draft 2019-09. */
+/** Alias for a Draft 2019-09 schema. */
 export type JsonSchemaDraft201909Like = JsonSchemaDraft201909

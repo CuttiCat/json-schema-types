@@ -1,6 +1,6 @@
 import type { JsonValue } from "./shared.js"
 
-/** Поддерживаемые значения `type` для JSON Schema Draft 3. */
+/** Supported `type` values for JSON Schema Draft 3. */
 export type JsonSchemaDraft03Type =
   | "string"
   | "number"
@@ -11,69 +11,69 @@ export type JsonSchemaDraft03Type =
   | "any"
   | "null"
 
-/** Форма объекта схемы JSON Schema Draft 3. */
+/** Object shape of a JSON Schema Draft 3 schema. */
 export type JsonSchemaDraft03 = {
-  /** URI схемы Draft 3. */
+  /** Draft 3 schema URI. */
   $schema?: "http://json-schema.org/draft-03/schema#"
-  /** Идентификатор схемы. */
+  /** Schema identifier. */
   id?: string
-  /** URI ссылка на другую схему. */
+  /** URI reference to another schema. */
   $ref?: string
-  /** Краткое название. */
+  /** Short title. */
   title?: string
-  /** Описание. */
+  /** Description. */
   description?: string
-  /** Тип или типы допустимых значений. */
+  /** Type or types of allowed values. */
   type?: JsonSchemaDraft03Type | readonly JsonSchemaDraft03Type[]
-  /** Является ли свойство обязательным (на уровне свойства). */
+  /** Whether the property is required (at the property level). */
   required?: boolean
-  /** Схемы для именованных свойств. */
+  /** Schemas for named properties. */
   properties?: Record<string, JsonSchemaDraft03>
-  /** Схемы для свойств по regex-паттерну. */
+  /** Schemas for properties matching a regex pattern. */
   patternProperties?: Record<string, JsonSchemaDraft03>
-  /** Схема для дополнительных свойств или false. */
+  /** Schema for additional properties, or false. */
   additionalProperties?: JsonSchemaDraft03 | boolean
-  /** Схема для элементов массива или массив схем. */
+  /** Schema for array items, or an array of schemas. */
   items?: JsonSchemaDraft03 | readonly JsonSchemaDraft03[]
-  /** Схема для элементов после tuple или false. */
+  /** Schema for items after the tuple, or false. */
   additionalItems?: JsonSchemaDraft03 | boolean
-  /** Минимальное числовое значение. */
+  /** Minimum numeric value. */
   minimum?: number
-  /** Максимальное числовое значение. */
+  /** Maximum numeric value. */
   maximum?: number
-  /** Исключить значение minimum. */
+  /** Exclude the minimum value. */
   exclusiveMinimum?: boolean
-  /** Исключить значение maximum. */
+  /** Exclude the maximum value. */
   exclusiveMaximum?: boolean
-  /** Число должно делиться на это значение. */
+  /** Number must be divisible by this value. */
   divisibleBy?: number
-  /** Минимальное количество элементов массива. */
+  /** Minimum number of array items. */
   minItems?: number
-  /** Максимальное количество элементов массива. */
+  /** Maximum number of array items. */
   maxItems?: number
-  /** Все элементы массива должны быть уникальны. */
+  /** All array items must be unique. */
   uniqueItems?: boolean
-  /** Минимальное количество свойств объекта. */
+  /** Minimum number of object properties. */
   minProperties?: number
-  /** Максимальное количество свойств объекта. */
+  /** Maximum number of object properties. */
   maxProperties?: number
-  /** Минимальная длина строки. */
+  /** Minimum string length. */
   minLength?: number
-  /** Максимальная длина строки. */
+  /** Maximum string length. */
   maxLength?: number
-  /** Regex для строки. */
+  /** Regex pattern for the string. */
   pattern?: string
-  /** Перечисление допустимых значений. */
+  /** Enumeration of allowed values. */
   enum?: readonly JsonValue[]
-  /** Запрещённые типы. */
+  /** Disallowed types. */
   disallow?: JsonSchemaDraft03Type | readonly JsonSchemaDraft03Type[]
-  /** Расширение одной или нескольких схем. */
+  /** Extension of one or more schemas. */
   extends?: JsonSchemaDraft03 | readonly JsonSchemaDraft03[]
-  /** Значение по умолчанию. */
+  /** Default value. */
   default?: JsonValue
-  /** Имя формата. */
+  /** Format name. */
   format?: string
-  /** Зависимости: схема, строка или массив свойств. */
+  /** Dependencies: schema, string, or array of properties. */
   dependencies?: Record<string, JsonSchemaDraft03 | string | readonly string[]>
   [keyword: string]:
     | JsonValue
@@ -83,5 +83,5 @@ export type JsonSchemaDraft03 = {
     | undefined
 }
 
-/** Псевдоним для схемы Draft 3. */
+/** Alias for a Draft 3 schema. */
 export type JsonSchemaDraft03Like = JsonSchemaDraft03

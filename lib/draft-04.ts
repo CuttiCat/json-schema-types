@@ -1,6 +1,6 @@
 import type { JsonValue } from "./shared.js"
 
-/** Поддерживаемые значения `type` для JSON Schema Draft 4. */
+/** Supported `type` values for JSON Schema Draft 4. */
 export type JsonSchemaDraft04Type =
   | "null"
   | "boolean"
@@ -10,75 +10,75 @@ export type JsonSchemaDraft04Type =
   | "string"
   | "integer"
 
-/** Форма объекта схемы JSON Schema Draft 4. */
+/** Object shape of a JSON Schema Draft 4 schema. */
 export type JsonSchemaDraft04 = {
-  /** URI схемы Draft 4. */
+  /** Draft 4 schema URI. */
   $schema?: "http://json-schema.org/draft-04/schema#"
-  /** Идентификатор схемы. */
+  /** Schema identifier. */
   id?: string
-  /** URI ссылка на другую схему. */
+  /** URI reference to another schema. */
   $ref?: string
-  /** Краткое название. */
+  /** Short title. */
   title?: string
-  /** Описание. */
+  /** Description. */
   description?: string
-  /** Значение по умолчанию. */
+  /** Default value. */
   default?: JsonValue
-  /** Число должно делиться на это значение. */
+  /** Number must be divisible by this value. */
   multipleOf?: number
-  /** Максимальное числовое значение. */
+  /** Maximum numeric value. */
   maximum?: number
-  /** Исключить значение maximum. */
+  /** Exclude the maximum value. */
   exclusiveMaximum?: boolean
-  /** Минимальное числовое значение. */
+  /** Minimum numeric value. */
   minimum?: number
-  /** Исключить значение minimum. */
+  /** Exclude the minimum value. */
   exclusiveMinimum?: boolean
-  /** Максимальная длина строки. */
+  /** Maximum string length. */
   maxLength?: number
-  /** Минимальная длина строки. */
+  /** Minimum string length. */
   minLength?: number
-  /** Regex для строки. */
+  /** Regex pattern for the string. */
   pattern?: string
-  /** Схема для дополнительных элементов массива или false. */
+  /** Schema for additional array items, or false. */
   additionalItems?: JsonSchemaDraft04 | boolean
-  /** Схема для элементов или массив схем. */
+  /** Schema for items, or an array of schemas. */
   items?: JsonSchemaDraft04 | readonly JsonSchemaDraft04[]
-  /** Максимальное количество элементов. */
+  /** Maximum number of items. */
   maxItems?: number
-  /** Минимальное количество элементов. */
+  /** Minimum number of items. */
   minItems?: number
-  /** Все элементы должны быть уникальны. */
+  /** All items must be unique. */
   uniqueItems?: boolean
-  /** Максимальное количество свойств. */
+  /** Maximum number of properties. */
   maxProperties?: number
-  /** Минимальное количество свойств. */
+  /** Minimum number of properties. */
   minProperties?: number
-  /** Список обязательных свойств. */
+  /** List of required properties. */
   required?: readonly string[]
-  /** Схема для дополнительных свойств или false. */
+  /** Schema for additional properties, or false. */
   additionalProperties?: JsonSchemaDraft04 | boolean
-  /** Определения переиспользуемых схем. */
+  /** Reusable schema definitions. */
   definitions?: Record<string, JsonSchemaDraft04>
-  /** Схемы для именованных свойств. */
+  /** Schemas for named properties. */
   properties?: Record<string, JsonSchemaDraft04>
-  /** Схемы для свойств по regex-паттерну. */
+  /** Schemas for properties matching a regex pattern. */
   patternProperties?: Record<string, JsonSchemaDraft04>
-  /** Зависимости: схема или массив обязательных свойств. */
+  /** Dependencies: schema or array of required properties. */
   dependencies?: Record<string, JsonSchemaDraft04 | readonly string[]>
-  /** Перечисление допустимых значений. */
+  /** Enumeration of allowed values. */
   enum?: readonly JsonValue[]
-  /** Тип или типы допустимых значений. */
+  /** Type or types of allowed values. */
   type?: JsonSchemaDraft04Type | readonly JsonSchemaDraft04Type[]
-  /** Все под-схемы должны выполняться. */
+  /** All subschemas must be satisfied. */
   allOf?: readonly JsonSchemaDraft04[]
-  /** Хотя бы одна под-схема должна выполняться. */
+  /** At least one subschema must be satisfied. */
   anyOf?: readonly JsonSchemaDraft04[]
-  /** Ровно одна под-схема должна выполняться. */
+  /** Exactly one subschema must be satisfied. */
   oneOf?: readonly JsonSchemaDraft04[]
-  /** Под-схема не должна выполняться. */
+  /** Subschema must not be satisfied. */
   not?: JsonSchemaDraft04
-  /** Имя формата. */
+  /** Format name. */
   format?: string
   [keyword: string]:
     | JsonValue
@@ -90,5 +90,5 @@ export type JsonSchemaDraft04 = {
     | undefined
 }
 
-/** Псевдоним для схемы Draft 4. */
+/** Alias for a Draft 4 schema. */
 export type JsonSchemaDraft04Like = JsonSchemaDraft04

@@ -1,24 +1,24 @@
-# Скрипты @cutticat/json-schema-types
+# @cutticat/json-schema-types Scripts
 
-> Документация по скриптам [`package.json`](../package.json) библиотеки типов JSON Schema
+> Documentation for [`package.json`](../package.json) scripts in the JSON Schema types library
 
-## Содержание
+## Contents
 
-- [Обзор](#обзор)
-- [Требования](#требования)
-- [Сборка](#сборка)
-- [Линтинг и форматирование](#линтинг-и-форматирование)
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [Build](#build)
+- [Linting and formatting](#linting-and-formatting)
 
-## Обзор
+## Overview
 
-Скрипты предназначены для разработки, сборки и проверки качества кода библиотеки типов JSON Schema.
+Scripts for developing, building, and checking code quality in the JSON Schema types library.
 
-## Требования
+## Requirements
 
 - **Node.js**: >= 22.0.0
 - **pnpm**: >= 10.17.0
 
-## Сборка
+## Build
 
 ### `build`
 
@@ -26,9 +26,9 @@
 pnpm run build
 ```
 
-**Описание**: Проверяет типы TypeScript и собирает библиотеку через tsdown
-**Команда**: `tsc --noEmit && tsdown`
-**Результат**: Файлы в `dist/` (index.js, index.d.ts, source maps)
+**Description**: Type-checks TypeScript and builds the library via tsdown
+**Command**: `tsc --noEmit && tsdown`
+**Output**: Files in `dist/` (index.js, index.d.ts, source maps)
 
 ### `clean`
 
@@ -36,12 +36,12 @@ pnpm run build
 pnpm run clean
 ```
 
-**Описание**: Удаляет артефакты сборки
-**Команда**: `rimraf ./dist`
+**Description**: Removes build artifacts
+**Command**: `rimraf ./dist`
 
-## Линтинг и форматирование
+## Linting and formatting
 
-Используется [Biome](https://biomejs.dev/) для проверки стиля и форматирования.
+[Biome](https://biomejs.dev/) is used for style checks and formatting.
 
 ### `lint`
 
@@ -49,8 +49,8 @@ pnpm run clean
 pnpm run lint
 ```
 
-**Описание**: Проверяет код на соответствие правилам и выявляет проблемы
-**Команда**: `biome check .`
+**Description**: Checks code against rules and reports issues
+**Command**: `biome check .`
 
 ### `lint:fix`
 
@@ -58,8 +58,8 @@ pnpm run lint
 pnpm run lint:fix
 ```
 
-**Описание**: Автоматически исправляет безопасные проблемы
-**Команда**: `biome check --write .`
+**Description**: Automatically fixes safe issues
+**Command**: `biome check --write .`
 
 ### `lint:fix:unsafe`
 
@@ -67,9 +67,9 @@ pnpm run lint:fix
 pnpm run lint:fix:unsafe
 ```
 
-**Описание**: Агрессивное автоисправление (включая потенциально небезопасные изменения)
-**Команда**: `biome check --write --unsafe .`
-**Внимание**: Может внести нежелательные изменения
+**Description**: Aggressive auto-fix (including potentially unsafe changes)
+**Command**: `biome check --write --unsafe .`
+**Warning**: May introduce unwanted changes
 
 ### `format`
 
@@ -77,8 +77,8 @@ pnpm run lint:fix:unsafe
 pnpm run format
 ```
 
-**Описание**: Форматирует файлы согласно настройкам проекта
-**Команда**: `biome format --write .`
+**Description**: Formats files according to project settings
+**Command**: `biome format --write .`
 
 ### `format:check`
 
@@ -86,6 +86,6 @@ pnpm run format
 pnpm run format:check
 ```
 
-**Описание**: Проверяет форматирование без внесения изменений
-**Команда**: `biome format .`
-**Использование**: В CI/CD для проверки без автоисправления
+**Description**: Checks formatting without making changes
+**Command**: `biome format .`
+**Usage**: In CI/CD for verification without auto-fix

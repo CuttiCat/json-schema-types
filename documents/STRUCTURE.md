@@ -1,28 +1,28 @@
-# Структура @cutticat/json-schema-types
+# @cutticat/json-schema-types Structure
 
-> Организация файлов и директорий библиотеки типов JSON Schema CuttiCat
+> File and directory organization of the CuttiCat JSON Schema types library
 
-## Содержание
+## Contents
 
-- [Обзор](#обзор)
-- [Корневая директория](#корневая-директория)
-- [Конфигурация](#конфигурация)
+- [Overview](#overview)
+- [Root directory](#root-directory)
+- [Configuration](#configuration)
 
-## Обзор
+## Overview
 
-`@cutticat/json-schema-types` — standalone-библиотека TypeScript-типов для JSON Schema. Собирается в ESM-модуль через tsdown. Исходники в `lib/`, артефакты — в `dist/`.
+`@cutticat/json-schema-types` is a standalone TypeScript types library for JSON Schema. It is built into an ESM module via tsdown. Source code lives in `lib/`, artifacts in `dist/`.
 
-## Корневая директория
+## Root directory
 
 ```txt
 json-schema-types/
-├── lib/                     # Исходный код библиотеки
-├── documents/               # Документация
-├── dist/                    # Артефакты сборки (генерируется)
+├── lib/                     # Library source code
+├── documents/               # Documentation
+├── dist/                    # Build artifacts (generated)
 ├── package.json
-├── tsconfig.json            # Конфигурация TypeScript
-├── tsdown.config.ts         # Конфигурация tsdown
-├── biome.json               # Линтер и форматтер Biome
+├── tsconfig.json            # TypeScript configuration
+├── tsdown.config.ts         # tsdown configuration
+├── biome.json               # Biome linter and formatter
 ├── .editorconfig
 ├── .gitignore
 ├── .cursorignore
@@ -31,8 +31,8 @@ json-schema-types/
 └── README.md
 ```
 
-## Конфигурация
+## Configuration
 
-- **tsconfig.json** — конфигурация TypeScript
-- **tsdown.config.ts** — сборка из `lib/index.ts` в `dist/`, ESM + d.ts
-- **biome.json** — форматирование и линтинг
+- **tsconfig.json** — TypeScript configuration
+- **tsdown.config.ts** — build from `lib/index.ts` to `dist/`, ESM + d.ts
+- **biome.json** — formatting and linting

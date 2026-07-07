@@ -33,9 +33,8 @@ publish:
   needs: [build]
   script:
     - |
-      echo "@cutticat:registry=https://registry.gitflic.ru/company/cutticat/package/-/npm/" > .npmrc
-      echo "//registry.gitflic.ru/company/cutticat/package/-/npm/:_authToken=${GITFLIC_NPM_TOKEN}" >> .npmrc
+      echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
 
-    - pnpm publish --no-git-checks
+    - pnpm publish --access public --no-git-checks
   rules:
     - if: $CI_COMMIT_TAG

@@ -1,82 +1,82 @@
 import type { JsonSchemaType, JsonValue } from "./shared.js"
 
-/** Форма объекта схемы JSON Schema Draft 6. */
+/** Object shape of a JSON Schema Draft 6 schema. */
 export type JsonSchemaDraft06Object = {
-  /** URI схемы Draft 6. */
+  /** Draft 6 schema URI. */
   $schema?: "http://json-schema.org/draft-06/schema#"
-  /** Уникальный URI идентификатор схемы. */
+  /** Unique URI schema identifier. */
   $id?: string
-  /** URI ссылка на другую схему. */
+  /** URI reference to another schema. */
   $ref?: string
-  /** Краткое название. */
+  /** Short title. */
   title?: string
-  /** Описание. */
+  /** Description. */
   description?: string
-  /** Значение по умолчанию. */
+  /** Default value. */
   default?: JsonValue
-  /** Примеры валидных значений. */
+  /** Examples of valid values. */
   examples?: readonly JsonValue[]
-  /** Тип или типы допустимых значений. */
+  /** Type or types of allowed values. */
   type?: JsonSchemaType
-  /** Перечисление допустимых значений. */
+  /** Enumeration of allowed values. */
   enum?: readonly JsonValue[]
-  /** Единственное допустимое значение. */
+  /** Single allowed value. */
   const?: JsonValue
-  /** Число должно делиться на это значение. */
+  /** Number must be divisible by this value. */
   multipleOf?: number
-  /** Максимальное числовое значение. */
+  /** Maximum numeric value. */
   maximum?: number
-  /** Исключающий максимум (число). */
+  /** Exclusive maximum (number). */
   exclusiveMaximum?: number
-  /** Минимальное числовое значение. */
+  /** Minimum numeric value. */
   minimum?: number
-  /** Исключающий минимум (число). */
+  /** Exclusive minimum (number). */
   exclusiveMinimum?: number
-  /** Максимальная длина строки. */
+  /** Maximum string length. */
   maxLength?: number
-  /** Минимальная длина строки. */
+  /** Minimum string length. */
   minLength?: number
-  /** Regex для строки. */
+  /** Regex pattern for the string. */
   pattern?: string
-  /** Схема для дополнительных элементов или false. */
+  /** Schema for additional items, or false. */
   additionalItems?: JsonSchemaDraft06 | boolean
-  /** Схема для элементов или массив схем. */
+  /** Schema for items, or an array of schemas. */
   items?: JsonSchemaDraft06 | readonly JsonSchemaDraft06[]
-  /** Максимальное количество элементов. */
+  /** Maximum number of items. */
   maxItems?: number
-  /** Минимальное количество элементов. */
+  /** Minimum number of items. */
   minItems?: number
-  /** Все элементы должны быть уникальны. */
+  /** All items must be unique. */
   uniqueItems?: boolean
-  /** Массив должен содержать элемент, удовлетворяющий схеме. */
+  /** Array must contain an item satisfying the schema. */
   contains?: JsonSchemaDraft06
-  /** Максимальное количество свойств. */
+  /** Maximum number of properties. */
   maxProperties?: number
-  /** Минимальное количество свойств. */
+  /** Minimum number of properties. */
   minProperties?: number
-  /** Список обязательных свойств. */
+  /** List of required properties. */
   required?: readonly string[]
-  /** Схема для дополнительных свойств или false. */
+  /** Schema for additional properties, or false. */
   additionalProperties?: JsonSchemaDraft06 | boolean
-  /** Определения переиспользуемых схем. */
+  /** Reusable schema definitions. */
   definitions?: Record<string, JsonSchemaDraft06>
-  /** Схемы для именованных свойств. */
+  /** Schemas for named properties. */
   properties?: Record<string, JsonSchemaDraft06>
-  /** Схемы для свойств по regex-паттерну. */
+  /** Schemas for properties matching a regex pattern. */
   patternProperties?: Record<string, JsonSchemaDraft06>
-  /** Зависимости: схема или массив свойств. */
+  /** Dependencies: schema or array of properties. */
   dependencies?: Record<string, JsonSchemaDraft06 | readonly string[]>
-  /** Схема для валидации имён свойств. */
+  /** Schema for validating property names. */
   propertyNames?: JsonSchemaDraft06
-  /** Все под-схемы должны выполняться. */
+  /** All subschemas must be satisfied. */
   allOf?: readonly JsonSchemaDraft06[]
-  /** Хотя бы одна под-схема должна выполняться. */
+  /** At least one subschema must be satisfied. */
   anyOf?: readonly JsonSchemaDraft06[]
-  /** Ровно одна под-схема должна выполняться. */
+  /** Exactly one subschema must be satisfied. */
   oneOf?: readonly JsonSchemaDraft06[]
-  /** Под-схема не должна выполняться. */
+  /** Subschema must not be satisfied. */
   not?: JsonSchemaDraft06
-  /** Имя формата. */
+  /** Format name. */
   format?: string
   [keyword: string]:
     | JsonValue
@@ -88,8 +88,8 @@ export type JsonSchemaDraft06Object = {
     | undefined
 }
 
-/** Схема JSON Schema Draft 6 (boolean или объект). */
+/** JSON Schema Draft 6 schema (boolean or object). */
 export type JsonSchemaDraft06 = boolean | JsonSchemaDraft06Object
 
-/** Псевдоним для схемы Draft 6. */
+/** Alias for a Draft 6 schema. */
 export type JsonSchemaDraft06Like = JsonSchemaDraft06
