@@ -16,8 +16,8 @@ Scripts for developing, building, and checking code quality in the JSON Schema t
 
 ## Requirements
 
-- **Node.js**: >= 22.18.0
-- **pnpm**: >= 10.17.0
+- **Node.js**: >= 24.14.0
+- **pnpm**: >= 12.21.0
 
 ## Build
 
@@ -28,23 +28,21 @@ pnpm run build
 ```
 
 **Description**: Type-checks TypeScript and builds the library via tsdown
-**Command**: `tsc --noEmit && tsdown`
-**Output**: Files in `dist/` (index.js, index.d.ts, source maps)
-
-### `clean`
-
-```bash
-pnpm run clean
-```
-
-**Description**: Removes build artifacts
-**Command**: `rimraf ./dist`
+**Command**: `tsc -p ./tsconfig.build.json && tsdown`
+**Output**: Files in `dist/` (index.js, index.d.ts, source maps). tsdown clears the output before
+each build, so there is no separate `clean` script.
+**Types**: `tsconfig.build.json` enables `isolatedDeclarations`, so every export needs an explicit
+type and tsdown emits `.d.ts` with oxc.
 
 ## Packing
 
 `prepack` / `postpack` run automatically on `pnpm pack` and `pnpm publish`.
 Relative README links (`documents/…`) become GitFlic blob URLs for npm; git
 keeps the relative ones.
+
+Commit README edits before packing: `postpack` restores the file from git and drops uncommitted
+changes. `pnpm pack --dry-run` runs `prepack` but not `postpack` and leaves the rewritten links
+in the working tree.
 
 ### `prepack`
 
@@ -67,7 +65,8 @@ pnpm run postpack
 
 ## Linting and formatting
 
-[Biome](https://biomejs.dev/) is used for style checks and formatting.
+[Biome](https://biomejs.dev/) is used for style checks and formatting. Biome's Markdown formatter
+is off: markdownlint (`.markdownlint.json`) owns Markdown.
 
 ### `lint`
 

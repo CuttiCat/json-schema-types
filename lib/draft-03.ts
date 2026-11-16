@@ -1,4 +1,4 @@
-import type { JsonValue } from "./shared.js"
+import type { JsonValue } from "./shared.ts"
 
 /** Supported `type` values for JSON Schema Draft 3. */
 export type JsonSchemaDraft03Type =

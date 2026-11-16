@@ -1,4 +1,4 @@
-import type { JsonSchemaType, JsonValue } from "./shared.js"
+import type { JsonSchemaType, JsonValue } from "./shared.ts"
 
 /** Object shape of a JSON Schema Draft 6 schema. */
 export type JsonSchemaDraft06Object = {

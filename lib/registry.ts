@@ -1,9 +1,9 @@
-import type { JsonSchemaDraft03 } from "./draft-03.js"
-import type { JsonSchemaDraft04 } from "./draft-04.js"
-import type { JsonSchemaDraft06 } from "./draft-06.js"
-import type { JsonSchemaDraft07 } from "./draft-07.js"
-import type { JsonSchemaDraft201909 } from "./draft-2019-09.js"
-import type { JsonSchemaDraft202012 } from "./draft-2020-12.js"
+import type { JsonSchemaDraft03 } from "./draft-03.ts"
+import type { JsonSchemaDraft04 } from "./draft-04.ts"
+import type { JsonSchemaDraft06 } from "./draft-06.ts"
+import type { JsonSchemaDraft07 } from "./draft-07.ts"
+import type { JsonSchemaDraft201909 } from "./draft-2019-09.ts"
+import type { JsonSchemaDraft202012 } from "./draft-2020-12.ts"
 
 /** Identifiers of supported JSON Schema drafts. */
 export type JsonSchemaDraftVersion =
