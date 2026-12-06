@@ -27,6 +27,7 @@ into an ESM module via tsdown. Source code lives in `lib/`, artifacts in `dist/`
   - `pnpm-workspace.yaml` — pnpm dependency permissions
   - `.markdownlint.json`
   - `.editorconfig`
+  - `.husky/` — git hooks (`pre-commit`, `pre-push`), installed by `pnpm install`
   - `.vscode/`
     - `settings.json` — shared editor settings
     - `extensions.json` — recommended VS Code extensions
