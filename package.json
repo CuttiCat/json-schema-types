@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "1.1.0",
-  "description": "CuttiCat TypeScript-types for JSON Schema",
+  "description": "TypeScript types for JSON Schema, from Draft 3 to 2020-12",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",

@@ -1,7 +1,6 @@
 # @cutticat/json-schema-types
 
-TypeScript type library for all JSON Schema specification versions (Draft 3, 4, 6, 7, 2019-09,
-2020-12).
+TypeScript types for every JSON Schema version from Draft 3 to 2020-12.
 
 ## Contents
 
