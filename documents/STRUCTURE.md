@@ -43,7 +43,8 @@ into an ESM module via tsdown. Source code lives in `lib/`, artifacts in `dist/`
   `lib` matches the `engines.node` floor
 - **tsconfig.build.json** — extends tsconfig, only `lib/` for build, with `isolatedDeclarations`
 - **tsdown.config.ts** — build from `lib/index.ts` to `dist/`, ESM + d.ts
-- **biome.json** — formatting and linting (Markdown formatter off)
+- **biome.json** — lint, format and import order (Markdown formatter off); the rules it
+  enforces are listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools)
 - **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied;
   `@cutticat/*` skips the one-day `minimumReleaseAge` delay, since our own CI publishes it
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
